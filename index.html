@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄河上游水体动态检测系统</title>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入Leaflet CSS和JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 页面头部 -->
+    <header>
+        <h1>黄河上游水体动态检测系统</h1>
+    </header>
+    
+    <!-- 示例切换按钮 -->
+    <div class="example-switcher">
+        <button id="example1Btn" class="example-btn btn-active">青海湖</button>
+        <button id="example2Btn" class="example-btn btn-inactive">姊妹湖</button>
+    </div>
+    
+    <!-- 主要内容区 -->
+    <main>
+        <div class="container">
+            <!-- 左侧控制面板 -->
+            <div>
+                <div class="control-panel">
+                    <h2>
+                        <i class="fa fa-sliders mr-2" style="color: #3b82f6;"></i> 年份选择
+                    </h2>
+                    
+                    <!-- 年份选择控件 -->
+                    <div class="year-controls">
+                        <!-- 年份选择下拉框 -->
+                        <select id="yearSelect">
+                            <!-- 年份选项将通过JavaScript动态生成 -->
+                        </select>
+                        
+                        <!-- 年份选择滑块 -->
+                        <div class="year-slider">
+                            <input type="range" id="yearSlider" min="2000" max="2020" value="2000">
+                            <div class="slider-labels">
+                                <span>2000</span>
+                                <span id="sliderValue">2000</span>
+                                <span>2020</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 水体面积显示 -->
+                        <div class="area-display">
+                            <div class="value" id="areaValue">0</div>
+                            <div class="label">水体面积 (km²)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 研究区介绍 -->
+                    <div>
+                        <h3>研究区概况</h3>
+                        
+                        <div id="example1Desc" class="info-display">
+                            <p class="font-medium">青海湖</p>
+                            <p>青海湖是中国最大的内陆湖，位于青藏高原东北部。作为重要的生态屏障，其水位变化反映了区域气候变化趋势。</p>
+                            <p><span class="font-medium">研究意义：</span>监测青海湖水体变化有助于理解青藏高原生态系统对全球气候变化的响应，为区域水资源管理提供科学依据。</p>
+                        </div>
+                        
+                        <div id="example2Desc" class="info-display hidden">
+                            <p class="font-medium">姊妹湖（扎陵湖 & 鄂陵湖）</p>
+                            <p>扎陵湖和鄂陵湖位于青藏高原东北部，是黄河源头最大的两个淡水湖，素有"黄河源头姊妹湖"之称，对黄河上游水资源调节和生态环境具有重要作用。</p>
+                            <p><span class="font-medium">研究意义：</span>监测姊妹湖水体变化对了解黄河源区生态环境变化、水资源管理和高原湖泊演化研究具有重要意义。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧地图区域 -->
+            <div style="flex-grow: 1;">
+                <div id="map" class="map-container"></div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer>
+        <p>黄河上游水体动态检测系统 &copy; 2025</p>
+    </footer>
+    
+    <!-- 引入JS文件 -->
+    <script src="app.js"></script>
+</body>
+</html>
